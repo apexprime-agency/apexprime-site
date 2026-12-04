@@ -9,18 +9,12 @@
   <style>
     :root {
       --bg: #ffffff;
-      --bg-subtle: #f6f8fb;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --navy: #0f1f3d;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.1);
-      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.14);
+      --surface: #f7f7f5;
+      --ink: #111315;
+      --muted: #5a6068;
+      --border: #e5e7eb;
+      --navy: #0f1c34;
+      --gold: #c9a227;
     }
 
     * {
@@ -42,43 +36,21 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle architectural background grid */
-    .hero-bg {
-      position: relative;
-      background:
-        radial-gradient(circle at 80% 15%, rgba(37, 99, 235, 0.07), transparent 45%),
-        radial-gradient(circle at 15% 60%, rgba(15, 31, 61, 0.05), transparent 50%),
-        linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid-overlay {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-      pointer-events: none;
-    }
-
-    /* Navigation */
-    nav {
+    /* Crisp Editorial Top Navbar (MO.DA. style) */
+    header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -93,421 +65,359 @@
     }
 
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
-      transition: transform 0.25s ease;
+      transition: transform 0.3s ease;
     }
 
     .brand:hover img {
       transform: scale(1.06);
     }
 
-    .brand-name {
+    .brand-title {
       font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .nav-links {
+    .nav-center {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 32px;
     }
 
-    .nav-links a.text-link {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a.text-link:hover {
-      color: var(--ink);
-    }
-
-    .nav-cta {
+    .nav-center a {
       font-size: 0.88rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--navy);
-      padding: 9px 16px;
-      border-radius: 7px;
+      font-weight: 500;
+      color: var(--ink);
       text-decoration: none;
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: #1a3260;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Hero Section */
-    .hero-container {
+      letter-spacing: 0.01em;
       position: relative;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 68px 24px 76px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
+      padding-bottom: 2px;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--navy);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 6px 13px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      position: relative;
-    }
-
-    .pulse-dot::after {
+    .nav-center a::after {
       content: "";
       position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 2px solid var(--emerald);
-      opacity: 0;
-      animation: pulseRing 2.2s infinite;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transition: width 0.25s ease;
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.7); opacity: 0.75; }
-      100% { transform: scale(1.7); opacity: 0; }
+    .nav-center a:hover::after {
+      width: 100%;
     }
 
-    h1 {
-      font-size: clamp(2rem, 4vw, 2.85rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--ink);
+    .nav-action {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--ink);
+      padding: 10px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-action:hover {
+      background: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    /* Full-Width Editorial Hero Banner */
+    .hero-wrap {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+
+    .hero-banner {
+      position: relative;
+      min-height: 520px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background-color: #14171c;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.62) contrast(1.06);
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(12, 15, 20, 0.88) 0%,
+        rgba(12, 15, 20, 0.65) 52%,
+        rgba(12, 15, 20, 0.2) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      padding: 64px 56px;
+      color: #ffffff;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
       margin-bottom: 18px;
     }
 
-    .hero-sub {
-      font-size: 1.08rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-      max-width: 540px;
+    .hero-content p {
+      font-size: 1.04rem;
+      color: #e5e7eb;
+      line-height: 1.65;
+      margin-bottom: 30px;
+      max-width: 490px;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+      gap: 14px;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--navy);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.96rem;
-      padding: 13px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: #1a3260;
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .btn-white {
+      display: inline-block;
       background: #ffffff;
       color: var(--ink);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.96rem;
-      padding: 13px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
-      background: var(--bg-subtle);
-      transform: translateY(-2px);
-    }
-
-    /* Interactive Workflow Card in Hero */
-    .pipeline-widget {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
-      transition: transform 0.3s ease;
-    }
-
-    .pipeline-widget:hover {
-      transform: translateY(-3px);
-    }
-
-    .widget-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .widget-title {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .widget-badge {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--emerald);
-      background: var(--emerald-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
+    .btn-white:hover {
+      background: #f3f4f6;
+      transform: translateY(-2px);
     }
 
-    .lead-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .lead-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .lead-name {
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--ink);
-    }
-
-    .lead-time {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .lead-goal {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .stage-steps {
-      display: grid;
-      gap: 10px;
-    }
-
-    .stage-btn {
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.25s ease;
-      font-family: inherit;
-    }
-
-    .stage-btn:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-    }
-
-    .stage-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
-    }
-
-    .stage-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .stage-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      background: var(--bg-subtle);
-      color: var(--muted);
-      transition: all 0.25s ease;
-    }
-
-    .stage-btn.active .stage-num {
-      background: var(--accent);
+    .btn-outline {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
       color: #ffffff;
-    }
-
-    .stage-label {
-      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .stage-status {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+      transform: translateY(-2px);
     }
 
-    .stage-btn.active .stage-status {
-      color: var(--accent);
-    }
-
-    .stage-detail-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--navy);
-      color: #f8fafc;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      min-height: 66px;
-      transition: opacity 0.25s ease;
-    }
-
-    /* Sections */
+    /* 3-Column Photo Grid (Directly matching MO.DA. 3-card strip) */
     .section {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 72px 24px;
     }
 
-    .section-head {
-      max-width: 620px;
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
       margin-bottom: 36px;
     }
 
-    .section-label {
-      font-size: 0.8rem;
+    .section-eyebrow {
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin-bottom: 8px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .section-head h2 {
-      font-size: clamp(1.55rem, 3vw, 2.05rem);
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
     }
 
-    .section-head p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    /* 3-Column Feature Cards */
-    .cards-grid {
+    .photo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 24px;
     }
 
-    .feature-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px 24px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    .photo-card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
     }
 
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
-    }
-
-    .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #1c2026;
       margin-bottom: 16px;
     }
 
-    .feature-card h3 {
-      font-size: 1.06rem;
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+    }
+
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.06);
+      filter: brightness(1.04);
+    }
+
+    .photo-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.74rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 2px;
     }
 
-    .feature-card p {
-      font-size: 0.93rem;
+    .photo-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .photo-card-title span.arrow {
+      transition: transform 0.25s ease;
+    }
+
+    .photo-card:hover .photo-card-title span.arrow {
+      transform: translateX(5px);
+    }
+
+    .photo-card p {
+      font-size: 0.92rem;
       color: var(--muted);
+      line-height: 1.55;
     }
 
-    /* Video Walkthrough Section */
-    .video-band {
-      background: var(--bg-subtle);
+    /* Editorial Split + Video Walkthrough Band */
+    .walkthrough-band {
+      background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .video-frame {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow-lg);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: center;
     }
 
-    .video-frame:hover {
+    .editorial-copy h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .editorial-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .clean-bullets {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .clean-bullets li {
+      font-size: 0.92rem;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .clean-bullets li strong {
+      color: var(--navy);
+      min-width: 22px;
+    }
+
+    .video-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .video-box:hover {
       transform: translateY(-3px);
     }
 
@@ -516,8 +426,8 @@
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 9px;
-      background: #0f172a;
+      border-radius: 4px;
+      background: #111315;
     }
 
     .video-wrapper iframe {
@@ -529,101 +439,99 @@
       border: 0;
     }
 
-    .video-bar {
+    .video-caption {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 14px;
-      font-size: 0.88rem;
+      gap: 8px;
+      padding-top: 12px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .video-bar a {
-      color: var(--navy);
+    .video-caption a {
+      color: var(--ink);
       font-weight: 600;
-      text-decoration: none;
-    }
-
-    .video-bar a:hover {
       text-decoration: underline;
     }
 
-    /* Bottom CTA */
-    .cta-panel {
-      background: var(--navy);
+    /* Full-Width Closing Banner */
+    .closing-banner {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #12161d;
       color: #ffffff;
-      border-radius: 16px;
-      padding: 44px 36px;
+      padding: 64px 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 24px;
-      box-shadow: var(--shadow-lg);
+      gap: 28px;
     }
 
-    .cta-panel h2 {
-      font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+    .closing-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .closing-text {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .closing-text h2 {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .cta-panel p {
-      color: #cbd5e1;
-      max-width: 520px;
+    .closing-text p {
+      color: #d1d5db;
       font-size: 0.98rem;
     }
 
-    .btn-light {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 14px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-light:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    .closing-cta {
+      position: relative;
+      z-index: 2;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
       background: #ffffff;
-      padding: 32px 24px;
+      padding: 36px 24px;
     }
 
     .footer-inner {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
     .footer-inner a {
-      color: var(--muted);
+      color: var(--ink);
       text-decoration: underline;
     }
 
-    /* Entrance & Scroll Reveal Animations */
-    @keyframes fadeUp {
+    /* Entrance & Scroll-Reveal Transitions */
+    @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(22px);
       }
       to {
         opacity: 1;
@@ -631,19 +539,19 @@
       }
     }
 
-    .animate-hero {
+    .hero-anim {
       opacity: 0;
-      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.16s; }
-    .delay-3 { animation-delay: 0.24s; }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.18s; }
+    .d3 { animation-delay: 0.28s; }
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.visible {
@@ -651,185 +559,179 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 860px) {
-      .hero-container {
-        grid-template-columns: 1fr;
-        padding: 48px 20px 56px;
-      }
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-links a.text-link {
+    @media (max-width: 900px) {
+      .nav-center {
         display: none;
       }
-      .cta-panel {
-        padding: 32px 24px;
+      .hero-content {
+        padding: 48px 28px;
+      }
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+      .editorial-split {
+        grid-template-columns: 1fr;
+      }
+      .closing-banner {
+        padding: 44px 28px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-hero, .reveal {
-        opacity: 1;
-        transform: none;
+      .hero-bg-img, .hero-anim, .reveal {
         animation: none;
         transition: none;
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
 </head>
 <body>
-  <nav>
+  <header>
     <div class="nav-inner">
       <a class="brand" href="#">
         <img src="logo.png" alt="ApexPrime Logo" />
-        <span class="brand-name">ApexPrime</span>
+        <span class="brand-title">ApexPrime</span>
       </a>
-      <div class="nav-links">
-        <a class="text-link" href="#how-it-works">What We Manage</a>
-        <a class="text-link" href="#walkthrough">3-Min Walkthrough</a>
-        <a class="nav-cta" href="mailto:contact@apexprime.agency">Get in Touch</a>
-      </div>
+
+      <nav class="nav-center" aria-label="Main Navigation">
+        <a href="#process">How It Works</a>
+        <a href="#walkthrough">3-Min Demo</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="nav-action" href="mailto:contact@apexprime.agency">Get Started</a>
     </div>
-  </nav>
+  </header>
 
-  <div class="hero-bg">
-    <div class="hero-grid-overlay"></div>
-    <section class="hero-container">
-      <div>
-        <div class="eyebrow animate-hero">
-          <span class="pulse-dot"></span>
-          Done-For-You Lead Operations for Independent Gyms
-        </div>
-        <h1 class="animate-hero delay-1">Every gym inquiry captured, followed up, and tracked—automatically.</h1>
-        <p class="hero-sub animate-hero delay-2">
-          When you are on the floor coaching, new inquiries go cold within hours. ApexPrime captures incoming leads, runs multi-day email follow-up, and manages your pipeline daily so you only step in to close trials in person.
+  <!-- Full-Width Moody Gym Hero Banner -->
+  <div class="hero-wrap">
+    <section class="hero-banner">
+      <img
+        class="hero-bg-img"
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80"
+        alt="Independent strength and conditioning gym floor"
+      />
+      <div class="hero-gradient"></div>
+
+      <div class="hero-content">
+        <div class="hero-kicker hero-anim">Independent Gyms &amp; Fitness Studios</div>
+        <h1 class="hero-anim d1">Never Lose Another Gym Inquiry.</h1>
+        <p class="hero-anim d2">
+          Done-for-you lead capture, automated multi-day follow-up, and daily pipeline management—so you stay on the floor coaching while warm trials get booked.
         </p>
-        <div class="hero-actions animate-hero delay-3">
-          <a class="btn-primary" href="#walkthrough">Watch 3-Min Walkthrough &darr;</a>
-          <a class="btn-secondary" href="mailto:contact@apexprime.agency">contact@apexprime.agency</a>
-        </div>
-      </div>
-
-      <!-- Interactive Live Workflow Preview -->
-      <div class="pipeline-widget animate-hero delay-2" aria-label="Interactive Lead Pipeline Preview">
-        <div class="widget-header">
-          <span class="widget-title">Live Pipeline Flow</span>
-          <span class="widget-badge">Managed Daily</span>
-        </div>
-
-        <div class="lead-card">
-          <div class="lead-top">
-            <span class="lead-name">Jordan M.</span>
-            <span class="lead-time">New Inquiry &bull; 2m ago</span>
-          </div>
-          <div class="lead-goal">Goal: Strength &amp; conditioning trial</div>
-        </div>
-
-        <div class="stage-steps" id="stageSteps">
-          <button type="button" class="stage-btn active" data-step="0">
-            <span class="stage-left">
-              <span class="stage-num">1</span>
-              <span class="stage-label">Inquiry Captured</span>
-            </span>
-            <span class="stage-status">Instant</span>
-          </button>
-
-          <button type="button" class="stage-btn" data-step="1">
-            <span class="stage-left">
-              <span class="stage-num">2</span>
-              <span class="stage-label">Automated Follow-Up</span>
-            </span>
-            <span class="stage-status">Day 0 &ndash; 7</span>
-          </button>
-
-          <button type="button" class="stage-btn" data-step="2">
-            <span class="stage-left">
-              <span class="stage-num">3</span>
-              <span class="stage-label">Trial Handoff</span>
-            </span>
-            <span class="stage-status">Ready to Close</span>
-          </button>
-        </div>
-
-        <div class="stage-detail-box" id="stageDetail">
-          Prospect submits your branded inquiry form. Contact details and fitness goal are logged into your pipeline immediately.
+        <div class="hero-btns hero-anim d3">
+          <a class="btn-white" href="#walkthrough">Watch 3-Min Demo</a>
+          <a class="btn-outline" href="mailto:contact@apexprime.agency">Email Us</a>
         </div>
       </div>
     </section>
   </div>
 
-  <section class="section" id="how-it-works">
-    <div class="section-head reveal">
-      <div class="section-label">Done-For-You Execution</div>
-      <h2>Zero software to learn. Zero leads left sitting in your inbox.</h2>
-      <p>We build, run, and monitor the entire front-end follow-up process behind the scenes for independent fitness studios.</p>
+  <!-- 3-Column Visual Process Grid -->
+  <section class="section" id="process">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Done-For-You Operations</div>
+        <h2>Built for owners who coach, not desk clerks.</h2>
+      </div>
     </div>
 
-    <div class="cards-grid">
-      <div class="feature-card reveal">
-        <div class="icon-box">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
+    <div class="photo-grid">
+      <a class="photo-card reveal" href="#walkthrough">
+        <div class="photo-frame">
+          <span class="photo-tag">Step 01</span>
+          <img
+            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+            alt="Strength training barbell session"
+            loading="lazy"
+          />
         </div>
-        <h3>1. Dedicated Lead Capture</h3>
-        <p>A clean, direct inquiry form captures name, contact info, and training goals—routing every prospect straight into a structured pipeline.</p>
-      </div>
+        <div class="photo-card-title">Instant Inquiry Capture <span class="arrow">&rarr;</span></div>
+        <p>Every prospective member inquiry is captured through a clean, dedicated intake form and logged into your pipeline immediately.</p>
+      </a>
 
-      <div class="feature-card reveal">
-        <div class="icon-box">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
+      <a class="photo-card reveal" href="#walkthrough">
+        <div class="photo-frame">
+          <span class="photo-tag">Step 02</span>
+          <img
+            src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=900&q=80"
+            alt="Boxing and martial arts studio equipment"
+            loading="lazy"
+          />
         </div>
-        <h3>2. Structured Email Follow-Up</h3>
-        <p>Immediate outreach followed by timed check-ins across Days 1, 3, and 7—plus automatic 30-day re-engagement for cold inquiries.</p>
-      </div>
+        <div class="photo-card-title">Structured Email Follow-Up <span class="arrow">&rarr;</span></div>
+        <p>Automated outreach fires right away, followed by timed check-ins across Days 1, 3, and 7—plus 30-day re-engagement for quiet leads.</p>
+      </a>
 
-      <div class="feature-card reveal">
-        <div class="icon-box">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-          </svg>
+      <a class="photo-card reveal" href="#walkthrough">
+        <div class="photo-frame">
+          <span class="photo-tag">Step 03</span>
+          <img
+            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80"
+            alt="Coach working with a gym member in studio"
+            loading="lazy"
+          />
         </div>
-        <h3>3. Daily Pipeline Monitoring</h3>
-        <p>We review your pipeline daily, update lead stages, and hand off warm, responsive prospects so you focus on coaching and closing.</p>
-      </div>
+        <div class="photo-card-title">Daily Pipeline Handoff <span class="arrow">&rarr;</span></div>
+        <p>We monitor your pipeline daily, update lead stages, and hand responsive prospects directly to you so you only step in to close in person.</p>
+      </a>
     </div>
   </section>
 
-  <div class="video-band" id="walkthrough">
+  <!-- Editorial Walkthrough Band -->
+  <div class="walkthrough-band" id="walkthrough">
     <section class="section">
-      <div class="section-head reveal">
-        <div class="section-label">System Walkthrough</div>
-        <h2>See how the entire workflow runs in 3 minutes.</h2>
-        <p>A direct look at how incoming gym leads are captured, followed up with, and handed off to your team.</p>
-      </div>
-
-      <div class="video-frame reveal">
-        <div class="video-wrapper">
-          <iframe
-            src="https://www.youtube.com/embed/In3ERcgcyrw?rel=0"
-            title="ApexPrime 3-Minute System Walkthrough"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
+      <div class="editorial-split">
+        <div class="editorial-copy reveal">
+          <div class="section-eyebrow">System Walkthrough</div>
+          <h2>See how the full workflow runs in 3 minutes.</h2>
+          <p>
+            No complicated dashboards to learn and no extra software seats for your staff. We run the entire front-end follow-up engine behind the scenes.
+          </p>
+          <ul class="clean-bullets">
+            <li><strong>01</strong> <span>Dedicated inquiry form tailored to your gym&rsquo;s programs.</span></li>
+            <li><strong>02</strong> <span>Multi-day automated follow-up so zero leads go cold overnight.</span></li>
+            <li><strong>03</strong> <span>Daily monitoring and warm-lead handoff ready for in-person trials.</span></li>
+          </ul>
+          <a class="nav-action" href="mailto:contact@apexprime.agency">Set This Up This Week</a>
         </div>
-        <div class="video-bar">
-          <span>3-minute walkthrough &bull; No contracts or software training required</span>
-          <a href="https://youtu.be/In3ERcgcyrw" target="_blank" rel="noopener noreferrer">Open directly on YouTube &rarr;</a>
+
+        <div class="video-box reveal">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/In3ERcgcyrw?rel=0"
+              title="ApexPrime 3-Minute System Walkthrough"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-caption">
+            <span>3-minute walkthrough &bull; No long-term contracts</span>
+            <a href="https://youtu.be/In3ERcgcyrw" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <section class="section">
-    <div class="cta-panel reveal">
-      <div>
-        <h2>Want this set up for your gym this week?</h2>
-        <p>Reply or send us a quick email. No long-term contracts, no complicated dashboards to manage—just consistent follow-up on every inquiry.</p>
+  <!-- Closing Editorial Banner -->
+  <section class="section" id="contact">
+    <div class="closing-banner reveal">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+      <div class="closing-text">
+        <h2>Ready to stop losing warm inquiries?</h2>
+        <p>Send us a quick email and we&rsquo;ll get your gym&rsquo;s inquiry capture and follow-up pipeline live this week. No contracts—just consistent follow-up.</p>
       </div>
-      <a class="btn-light" href="mailto:contact@apexprime.agency">contact@apexprime.agency &rarr;</a>
+      <div class="closing-cta">
+        <a class="btn-white" href="mailto:contact@apexprime.agency">contact@apexprime.agency</a>
+      </div>
     </div>
   </section>
 
@@ -846,44 +748,6 @@
   </footer>
 
   <script>
-    // Interactive pipeline step switcher + gentle auto-cycle
-    const stepDetails = [
-      "Prospect submits your branded inquiry form. Contact details and fitness goal are logged into your pipeline immediately.",
-      "Automated follow-up fires right away, with timed touchpoints on Days 1, 3, and 7 until the prospect engages.",
-      "We monitor replies daily, update pipeline stages, and hand the warm lead directly to you to book and close in person."
-    ];
-
-    const buttons = document.querySelectorAll(".stage-btn");
-    const detailBox = document.getElementById("stageDetail");
-    let currentStep = 0;
-    let userInteracted = false;
-
-    function setStep(index) {
-      currentStep = index;
-      buttons.forEach((btn, i) => {
-        btn.classList.toggle("active", i === index);
-      });
-      detailBox.style.opacity = "0.4";
-      setTimeout(() => {
-        detailBox.textContent = stepDetails[index];
-        detailBox.style.opacity = "1";
-      }, 140);
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        userInteracted = true;
-        setStep(Number(btn.dataset.step));
-      });
-    });
-
-    setInterval(() => {
-      if (!userInteracted) {
-        setStep((currentStep + 1) % stepDetails.length);
-      }
-    }, 3800);
-
-    // Scroll reveal observer
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
