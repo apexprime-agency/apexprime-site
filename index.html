@@ -8,13 +8,17 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f7f7f5;
-      --ink: #111315;
-      --muted: #5a6068;
-      --border: #e5e7eb;
-      --navy: #0f1c34;
-      --gold: #c9a227;
+      --bg-stone: #f2efe9;
+      --bg-sand: #e8e3da;
+      --bg-card: #faf8f5;
+      --bg-dark: #15181e;
+      --bg-dark-elevated: #1e232c;
+      --ink: #14171c;
+      --muted: #565b64;
+      --border: #dcd6cb;
+      --border-dark: #2c3340;
+      --navy: #0f1f3d;
+      --accent: #b8892a;
     }
 
     * {
@@ -29,28 +33,28 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background-color: var(--bg-stone);
       color: var(--ink);
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Crisp Editorial Top Navbar (MO.DA. style) */
+    /* Editorial Top Bar */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(242, 239, 233, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 15px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,42 +69,42 @@
     }
 
     .brand img {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
-      transition: transform 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .brand:hover img {
-      transform: scale(1.06);
+      transform: scale(1.08) rotate(-2deg);
     }
 
     .brand-title {
       font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    .nav-center {
+    .nav-links {
       display: flex;
       align-items: center;
       gap: 32px;
     }
 
-    .nav-center a {
-      font-size: 0.88rem;
-      font-weight: 500;
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--ink);
       text-decoration: none;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       position: relative;
-      padding-bottom: 2px;
+      padding-bottom: 3px;
     }
 
-    .nav-center a::after {
+    .nav-links a::after {
       content: "";
       position: absolute;
       left: 0;
@@ -108,46 +112,48 @@
       width: 0;
       height: 1.5px;
       background: var(--ink);
-      transition: width 0.25s ease;
+      transition: width 0.28s ease;
     }
 
-    .nav-center a:hover::after {
+    .nav-links a:hover::after {
       width: 100%;
     }
 
-    .nav-action {
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+    .nav-btn {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #faf8f5;
       background: var(--ink);
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 4px;
       text-decoration: none;
-      transition: background-color 0.25s ease, transform 0.2s ease;
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
     }
 
-    .nav-action:hover {
+    .nav-btn:hover {
       background: var(--navy);
       transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(20, 23, 28, 0.16);
     }
 
     /* Full-Width Editorial Hero Banner */
     .hero-wrap {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 24px auto 0;
       padding: 0 24px;
     }
 
     .hero-banner {
       position: relative;
-      min-height: 520px;
+      min-height: 550px;
       border-radius: 6px;
       overflow: hidden;
       display: flex;
       align-items: center;
-      background-color: #14171c;
+      background-color: #12151a;
+      box-shadow: 0 24px 48px -16px rgba(20, 23, 28, 0.28);
     }
 
     .hero-bg-img {
@@ -157,45 +163,48 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: brightness(0.62) contrast(1.06);
-      animation: slowZoom 18s ease-in-out infinite alternate;
+      filter: brightness(0.6) contrast(1.08);
+      animation: kenBurns 20s ease-in-out infinite alternate;
     }
 
-    @keyframes slowZoom {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.06); }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
     }
 
-    .hero-gradient {
+    .hero-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        90deg,
-        rgba(12, 15, 20, 0.88) 0%,
-        rgba(12, 15, 20, 0.65) 52%,
-        rgba(12, 15, 20, 0.2) 100%
+        95deg,
+        rgba(15, 18, 24, 0.92) 0%,
+        rgba(15, 18, 24, 0.68) 54%,
+        rgba(15, 18, 24, 0.22) 100%
       );
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 600px;
-      padding: 64px 56px;
-      color: #ffffff;
+      max-width: 620px;
+      padding: 72px 58px;
+      color: #faf8f5;
     }
 
     .hero-kicker {
-      font-size: 0.78rem;
-      font-weight: 600;
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #d1d5db;
-      margin-bottom: 14px;
+      color: #e5dec9;
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+      margin-bottom: 16px;
     }
 
     .hero-content h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-size: clamp(2.15rem, 4.3vw, 3.2rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.025em;
@@ -203,11 +212,11 @@
     }
 
     .hero-content p {
-      font-size: 1.04rem;
-      color: #e5e7eb;
+      font-size: 1.05rem;
+      color: #dcd8cf;
       line-height: 1.65;
-      margin-bottom: 30px;
-      max-width: 490px;
+      margin-bottom: 32px;
+      max-width: 500px;
     }
 
     .hero-btns {
@@ -216,31 +225,32 @@
       gap: 14px;
     }
 
-    .btn-white {
+    .btn-cream {
       display: inline-block;
-      background: #ffffff;
+      background: #faf8f5;
       color: var(--ink);
       font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 14px 24px;
+      padding: 14px 26px;
       border-radius: 3px;
       text-decoration: none;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .btn-white:hover {
-      background: #f3f4f6;
+    .btn-cream:hover {
+      background: #ffffff;
       transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
     }
 
-    .btn-outline {
+    .btn-ghost {
       display: inline-block;
       background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(4px);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(6px);
+      color: #faf8f5;
+      border: 1px solid rgba(250, 248, 245, 0.5);
       font-size: 0.84rem;
       font-weight: 600;
       letter-spacing: 0.05em;
@@ -248,177 +258,257 @@
       padding: 14px 24px;
       border-radius: 3px;
       text-decoration: none;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
-    .btn-outline:hover {
+    .btn-ghost:hover {
       background: rgba(255, 255, 255, 0.18);
       border-color: #ffffff;
       transform: translateY(-2px);
     }
 
-    /* 3-Column Photo Grid (Directly matching MO.DA. 3-card strip) */
+    /* Section Containers */
     .section {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 72px 24px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 36px;
+      padding: 76px 24px;
     }
 
     .section-eyebrow {
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .section-header h2 {
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.18;
     }
 
-    .photo-grid {
+    /* 3-Column Visual Process Grid */
+    .process-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 26px;
     }
 
-    .photo-card {
+    .process-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
       text-decoration: none;
       color: inherit;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
     }
 
-    .photo-frame {
+    .process-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px -12px rgba(20, 23, 28, 0.14);
+      border-color: #bfb7a8;
+    }
+
+    .process-img-box {
       position: relative;
-      aspect-ratio: 4 / 4.3;
+      aspect-ratio: 4 / 3.4;
       overflow: hidden;
-      border-radius: 4px;
-      background: #1c2026;
-      margin-bottom: 16px;
+      background: #1a1d24;
     }
 
-    .photo-frame img {
+    .process-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
     }
 
-    .photo-card:hover .photo-frame img {
-      transform: scale(1.06);
-      filter: brightness(1.04);
+    .process-card:hover .process-img-box img {
+      transform: scale(1.07);
+      filter: brightness(1.05);
     }
 
-    .photo-tag {
+    .step-badge {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-      font-size: 0.74rem;
+      background: rgba(20, 23, 28, 0.86);
+      color: #faf8f5;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 2px;
     }
 
-    .photo-card-title {
-      font-size: 1.05rem;
+    .process-body {
+      padding: 22px 24px 26px;
+      flex: 1;
+    }
+
+    .process-title {
+      font-size: 1.08rem;
       font-weight: 700;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
+      justify-content: space-between;
     }
 
-    .photo-card-title span.arrow {
+    .process-title .arrow {
       transition: transform 0.25s ease;
-    }
-
-    .photo-card:hover .photo-card-title span.arrow {
-      transform: translateX(5px);
-    }
-
-    .photo-card p {
-      font-size: 0.92rem;
       color: var(--muted);
-      line-height: 1.55;
     }
 
-    /* Editorial Split + Video Walkthrough Band */
-    .walkthrough-band {
-      background: var(--surface);
+    .process-card:hover .process-title .arrow {
+      transform: translateX(5px);
+      color: var(--ink);
+    }
+
+    .process-body p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    /* Warm Sand Band: 4-Card Studio Showcase (StarNaturals style grid) */
+    .sand-band {
+      background-color: var(--bg-sand);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .editorial-split {
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .studio-tile {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #14171c;
+      box-shadow: 0 12px 28px -10px rgba(20, 23, 28, 0.2);
+    }
+
+    .studio-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.76);
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+    }
+
+    .studio-tile:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.9);
+    }
+
+    .studio-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 18px 18px;
+      background: linear-gradient(to top, rgba(12, 15, 20, 0.92) 0%, rgba(12, 15, 20, 0.45) 65%, transparent 100%);
+      color: #faf8f5;
+      transition: transform 0.35s ease;
+    }
+
+    .studio-tile:hover .studio-caption {
+      transform: translateY(-3px);
+    }
+
+    .studio-caption h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .studio-caption span {
+      font-size: 0.82rem;
+      color: #d6d1c7;
+      display: block;
+    }
+
+    /* Dark Charcoal Walkthrough Theater Band */
+    .dark-band {
+      background-color: var(--bg-dark);
+      color: #faf8f5;
+    }
+
+    .dark-band .section-eyebrow {
+      color: #a39e93;
+    }
+
+    .walkthrough-split {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      gap: 44px;
+      gap: 48px;
       align-items: center;
     }
 
-    .editorial-copy h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    .walkthrough-copy h2 {
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
       font-weight: 700;
       line-height: 1.18;
       letter-spacing: -0.02em;
       margin-bottom: 16px;
     }
 
-    .editorial-copy p {
-      color: var(--muted);
+    .walkthrough-copy p {
+      color: #b8bcc4;
       font-size: 0.98rem;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
-    .clean-bullets {
+    .dark-bullets {
       list-style: none;
       display: grid;
-      gap: 12px;
-      margin-bottom: 28px;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
+      gap: 14px;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 22px;
+      margin-bottom: 30px;
     }
 
-    .clean-bullets li {
-      font-size: 0.92rem;
-      color: var(--ink);
+    .dark-bullets li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
+      font-size: 0.93rem;
+      color: #e4e6eb;
     }
 
-    .clean-bullets li strong {
-      color: var(--navy);
-      min-width: 22px;
+    .dark-bullets li strong {
+      color: var(--accent);
+      font-size: 0.84rem;
+      padding-top: 2px;
     }
 
-    .video-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px;
-      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.12);
-      transition: transform 0.3s ease;
+    .video-shell {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 28px 56px -14px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, border-color 0.3s ease;
     }
 
-    .video-box:hover {
-      transform: translateY(-3px);
+    .video-shell:hover {
+      transform: translateY(-4px);
+      border-color: #424c5e;
     }
 
     .video-wrapper {
@@ -427,7 +517,7 @@
       height: 0;
       overflow: hidden;
       border-radius: 4px;
-      background: #111315;
+      background: #0b0d11;
     }
 
     .video-wrapper iframe {
@@ -439,36 +529,37 @@
       border: 0;
     }
 
-    .video-caption {
+    .video-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 12px;
-      font-size: 0.84rem;
-      color: var(--muted);
+      font-size: 0.83rem;
+      color: #9ca3af;
     }
 
-    .video-caption a {
-      color: var(--ink);
+    .video-bar a {
+      color: #faf8f5;
       font-weight: 600;
       text-decoration: underline;
     }
 
-    /* Full-Width Closing Banner */
+    /* Closing Photo Banner */
     .closing-banner {
       position: relative;
       border-radius: 6px;
       overflow: hidden;
-      background: #12161d;
-      color: #ffffff;
-      padding: 64px 48px;
+      background: #14171c;
+      color: #faf8f5;
+      padding: 64px 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 28px;
+      box-shadow: 0 22px 44px -16px rgba(20, 23, 28, 0.25);
     }
 
     .closing-banner img {
@@ -477,29 +568,29 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.25;
+      opacity: 0.28;
       pointer-events: none;
     }
 
-    .closing-text {
+    .closing-copy {
       position: relative;
       z-index: 2;
       max-width: 560px;
     }
 
-    .closing-text h2 {
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
+    .closing-copy h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
 
-    .closing-text p {
-      color: #d1d5db;
+    .closing-copy p {
+      color: #dcd8cf;
       font-size: 0.98rem;
     }
 
-    .closing-cta {
+    .closing-action {
       position: relative;
       z-index: 2;
     }
@@ -507,12 +598,12 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--bg-sand);
       padding: 36px 24px;
     }
 
     .footer-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -527,11 +618,11 @@
       text-decoration: underline;
     }
 
-    /* Entrance & Scroll-Reveal Transitions */
+    /* Entrance & Staggered Scroll Animations */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(24px);
       }
       to {
         opacity: 1;
@@ -541,7 +632,7 @@
 
     .hero-anim {
       opacity: 0;
-      animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .d1 { animation-delay: 0.08s; }
@@ -550,8 +641,8 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.visible {
@@ -559,21 +650,35 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 900px) {
-      .nav-center {
+    .stagger-1 { transition-delay: 0.05s; }
+    .stagger-2 { transition-delay: 0.14s; }
+    .stagger-3 { transition-delay: 0.23s; }
+    .stagger-4 { transition-delay: 0.32s; }
+
+    @media (max-width: 960px) {
+      .nav-links {
         display: none;
       }
       .hero-content {
-        padding: 48px 28px;
+        padding: 52px 28px;
       }
-      .photo-grid {
+      .process-grid {
         grid-template-columns: 1fr;
       }
-      .editorial-split {
+      .studio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .walkthrough-split {
         grid-template-columns: 1fr;
       }
       .closing-banner {
         padding: 44px 28px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -595,13 +700,13 @@
         <span class="brand-title">ApexPrime</span>
       </a>
 
-      <nav class="nav-center" aria-label="Main Navigation">
+      <nav class="nav-links" aria-label="Main Navigation">
         <a href="#process">How It Works</a>
+        <a href="#studios">Studios We Serve</a>
         <a href="#walkthrough">3-Min Demo</a>
-        <a href="#contact">Contact</a>
       </nav>
 
-      <a class="nav-action" href="mailto:contact@apexprime.agency">Get Started</a>
+      <a class="nav-btn" href="mailto:contact@apexprime.agency">Get Started</a>
     </div>
   </header>
 
@@ -611,19 +716,19 @@
       <img
         class="hero-bg-img"
         src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80"
-        alt="Independent strength and conditioning gym floor"
+        alt="Independent gym training floor"
       />
-      <div class="hero-gradient"></div>
+      <div class="hero-overlay"></div>
 
       <div class="hero-content">
         <div class="hero-kicker hero-anim">Independent Gyms &amp; Fitness Studios</div>
         <h1 class="hero-anim d1">Never Lose Another Gym Inquiry.</h1>
         <p class="hero-anim d2">
-          Done-for-you lead capture, automated multi-day follow-up, and daily pipeline management—so you stay on the floor coaching while warm trials get booked.
+          Done-for-you lead capture, structured email follow-up, and daily pipeline management—so you stay on the floor coaching while warm trials get booked.
         </p>
         <div class="hero-btns hero-anim d3">
-          <a class="btn-white" href="#walkthrough">Watch 3-Min Demo</a>
-          <a class="btn-outline" href="mailto:contact@apexprime.agency">Email Us</a>
+          <a class="btn-cream" href="#walkthrough">Watch 3-Min Demo</a>
+          <a class="btn-ghost" href="mailto:contact@apexprime.agency">Email Us</a>
         </div>
       </div>
     </section>
@@ -631,74 +736,138 @@
 
   <!-- 3-Column Visual Process Grid -->
   <section class="section" id="process">
-    <div class="section-header reveal">
-      <div>
-        <div class="section-eyebrow">Done-For-You Operations</div>
-        <h2>Built for owners who coach, not desk clerks.</h2>
-      </div>
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Done-For-You Operations</div>
+      <h2>Built for owners on the gym floor, not stuck in an inbox.</h2>
     </div>
 
-    <div class="photo-grid">
-      <a class="photo-card reveal" href="#walkthrough">
-        <div class="photo-frame">
-          <span class="photo-tag">Step 01</span>
+    <div class="process-grid">
+      <a class="process-card reveal stagger-1" href="#walkthrough">
+        <div class="process-img-box">
+          <span class="step-badge">Step 01</span>
           <img
             src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
-            alt="Strength training barbell session"
+            alt="Barbell strength training session"
             loading="lazy"
           />
         </div>
-        <div class="photo-card-title">Instant Inquiry Capture <span class="arrow">&rarr;</span></div>
-        <p>Every prospective member inquiry is captured through a clean, dedicated intake form and logged into your pipeline immediately.</p>
+        <div class="process-body">
+          <div class="process-title">Instant Inquiry Capture <span class="arrow">&rarr;</span></div>
+          <p>Every prospective member inquiry is captured through a clean, dedicated intake form and logged into your pipeline immediately.</p>
+        </div>
       </a>
 
-      <a class="photo-card reveal" href="#walkthrough">
-        <div class="photo-frame">
-          <span class="photo-tag">Step 02</span>
+      <a class="process-card reveal stagger-2" href="#walkthrough">
+        <div class="process-img-box">
+          <span class="step-badge">Step 02</span>
           <img
             src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=900&q=80"
-            alt="Boxing and martial arts studio equipment"
+            alt="Boxing and combat sports training"
             loading="lazy"
           />
         </div>
-        <div class="photo-card-title">Structured Email Follow-Up <span class="arrow">&rarr;</span></div>
-        <p>Automated outreach fires right away, followed by timed check-ins across Days 1, 3, and 7—plus 30-day re-engagement for quiet leads.</p>
+        <div class="process-body">
+          <div class="process-title">Structured Email Follow-Up <span class="arrow">&rarr;</span></div>
+          <p>Automated outreach fires right away, followed by timed check-ins across Days 1, 3, and 7—plus 30-day re-engagement for quiet leads.</p>
+        </div>
       </a>
 
-      <a class="photo-card reveal" href="#walkthrough">
-        <div class="photo-frame">
-          <span class="photo-tag">Step 03</span>
+      <a class="process-card reveal stagger-3" href="#walkthrough">
+        <div class="process-img-box">
+          <span class="step-badge">Step 03</span>
           <img
             src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80"
-            alt="Coach working with a gym member in studio"
+            alt="One-on-one studio coaching session"
             loading="lazy"
           />
         </div>
-        <div class="photo-card-title">Daily Pipeline Handoff <span class="arrow">&rarr;</span></div>
-        <p>We monitor your pipeline daily, update lead stages, and hand responsive prospects directly to you so you only step in to close in person.</p>
+        <div class="process-body">
+          <div class="process-title">Daily Pipeline Handoff <span class="arrow">&rarr;</span></div>
+          <p>We monitor your pipeline daily, update lead stages, and hand responsive prospects directly to you so you only step in to close in person.</p>
+        </div>
       </a>
     </div>
   </section>
 
-  <!-- Editorial Walkthrough Band -->
-  <div class="walkthrough-band" id="walkthrough">
+  <!-- 4-Card Studio Showcase Grid on Warm Sand -->
+  <div class="sand-band" id="studios">
     <section class="section">
-      <div class="editorial-split">
-        <div class="editorial-copy reveal">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Built For Independent Facilities</div>
+        <h2>Tailored follow-up across every training model.</h2>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-tile reveal stagger-1">
+          <img
+            src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"
+            alt="Strength and conditioning gym"
+            loading="lazy"
+          />
+          <div class="studio-caption">
+            <h3>Strength &amp; Conditioning</h3>
+            <span>Private weight rooms &amp; barbell clubs</span>
+          </div>
+        </div>
+
+        <div class="studio-tile reveal stagger-2">
+          <img
+            src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80"
+            alt="Martial arts and boxing gym"
+            loading="lazy"
+          />
+          <div class="studio-caption">
+            <h3>Boxing, MMA &amp; BJJ</h3>
+            <span>Martial arts &amp; combat academies</span>
+          </div>
+        </div>
+
+        <div class="studio-tile reveal stagger-3">
+          <img
+            src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=800&q=80"
+            alt="Functional fitness training"
+            loading="lazy"
+          />
+          <div class="studio-caption">
+            <h3>Functional &amp; Cross-Training</h3>
+            <span>Group coaching &amp; athletic performance</span>
+          </div>
+        </div>
+
+        <div class="studio-tile reveal stagger-4">
+          <img
+            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80"
+            alt="Boutique fitness and personal training studio"
+            loading="lazy"
+          />
+          <div class="studio-caption">
+            <h3>Boutique &amp; PT Studios</h3>
+            <span>Pilates, yoga &amp; personal training</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Dark Charcoal Video Walkthrough Theater -->
+  <div class="dark-band" id="walkthrough">
+    <section class="section">
+      <div class="walkthrough-split">
+        <div class="walkthrough-copy reveal">
           <div class="section-eyebrow">System Walkthrough</div>
           <h2>See how the full workflow runs in 3 minutes.</h2>
           <p>
             No complicated dashboards to learn and no extra software seats for your staff. We run the entire front-end follow-up engine behind the scenes.
           </p>
-          <ul class="clean-bullets">
+          <ul class="dark-bullets">
             <li><strong>01</strong> <span>Dedicated inquiry form tailored to your gym&rsquo;s programs.</span></li>
             <li><strong>02</strong> <span>Multi-day automated follow-up so zero leads go cold overnight.</span></li>
             <li><strong>03</strong> <span>Daily monitoring and warm-lead handoff ready for in-person trials.</span></li>
           </ul>
-          <a class="nav-action" href="mailto:contact@apexprime.agency">Set This Up This Week</a>
+          <a class="btn-cream" href="mailto:contact@apexprime.agency">Set This Up This Week</a>
         </div>
 
-        <div class="video-box reveal">
+        <div class="video-shell reveal stagger-2">
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/In3ERcgcyrw?rel=0"
@@ -707,7 +876,7 @@
               allowfullscreen>
             </iframe>
           </div>
-          <div class="video-caption">
+          <div class="video-bar">
             <span>3-minute walkthrough &bull; No long-term contracts</span>
             <a href="https://youtu.be/In3ERcgcyrw" target="_blank" rel="noopener noreferrer">Open on YouTube &rarr;</a>
           </div>
@@ -725,12 +894,12 @@
         aria-hidden="true"
         loading="lazy"
       />
-      <div class="closing-text">
+      <div class="closing-copy">
         <h2>Ready to stop losing warm inquiries?</h2>
         <p>Send us a quick email and we&rsquo;ll get your gym&rsquo;s inquiry capture and follow-up pipeline live this week. No contracts—just consistent follow-up.</p>
       </div>
-      <div class="closing-cta">
-        <a class="btn-white" href="mailto:contact@apexprime.agency">contact@apexprime.agency</a>
+      <div class="closing-action">
+        <a class="btn-cream" href="mailto:contact@apexprime.agency">contact@apexprime.agency</a>
       </div>
     </div>
   </section>
@@ -739,7 +908,7 @@
     <div class="footer-inner">
       <div>
         <p><strong>ApexPrime</strong> &bull; Built and operated by ApexPrime &bull; <a href="mailto:contact@apexprime.agency">contact@apexprime.agency</a></p>
-        <p>Mailing address: 1550 Wilson Blvd, Ste 700, PMB937, Arlington, VA 22209</p>
+        <p>1550 Wilson Blvd, Ste 700, PMB937, Arlington, VA 22209</p>
       </div>
       <div>
         <p>To opt out of email communications, reply &ldquo;STOP&rdquo; to any message or email contact@apexprime.agency.</p>
@@ -757,7 +926,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
